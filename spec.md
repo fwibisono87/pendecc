@@ -22,7 +22,7 @@ With an account, you get click counts, list of your links, custom alias
 4. report button
 
 ## Expiry:
-Anonymous links die if no access after 30 days
+Anonymous links die if no access after 30 days -> if tried on D+31, no access
 Logged-in links die if no access after 60 days && no login after 60 days
 
 no access: real humans, not crawlers. db strategy needs discussion
@@ -43,8 +43,8 @@ Short code strategy: 5-alphanum random unambiguous (i.e. just 1, no L or I), ext
 | 6char  | ~0.89B             | ~8.9M   |
 | 7char  | ~27.5B             | ~275M   |
 
-codes are _never_ reused (retire only) because [bitly](https://arxiv.org/abs/1604.02734) got fucked over for that.
+codes are _never_ reused (retire only) because bitly got fucked over for that.
 
-Management link strat: 16-bit random alphanum  
+Management link strat: 26 random char  
 Use 302 so we can force-disable links
 Management link cannot update destination, only delet or disable
