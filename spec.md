@@ -30,13 +30,21 @@ no access: real humans, not crawlers. db strategy needs discussion
 ## Tech Stack
 
 1. FE: Node/Vue3/DaisyUI
-2. BE: Go (framework tbd)
+2. BE: Go/Gin
 3. Deployment: GitOps and k3s
 4. DB: pgsql
 
 URL validation: only non-pende.cc links, and only `https`, reject any other protocol for now
 
-Short code strategy: 5-alphanum random unambiguous (i.e. just 1, no L or I), extend later. codes are _never_ reused because bitly got fucked over for that. 
+Short code strategy: 5-alphanum random unambiguous (i.e. just 1, no L or I), extend when 1% full:
+| length | full-possibliities | 1% full |
+|--------|--------------------|---------|
+| 5char  |~28.6M              | ~286K   |
+| 6char  | ~0.89B             | ~8.9M   |
+| 7char  | ~27.5B             | ~275M   |
+
+codes are _never_ reused (retire only) because [bitly](https://arxiv.org/abs/1604.02734) got fucked over for that.
+
 Management link strat: 16-bit random alphanum  
 Use 302 so we can force-disable links
 Management link cannot update destination, only delet or disable
